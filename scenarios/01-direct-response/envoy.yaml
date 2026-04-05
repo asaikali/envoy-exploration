@@ -1,39 +1,50 @@
+# `static_resources` means this bootstrap file contains all config directly.
+# Nothing here is fetched dynamically from xDS control planes.
 static_resources:
+  # A listener is the socket Envoy opens and accepts downstream traffic on.
   listeners:
     - name: local_listener
       address:
         socket_address:
           address: 127.0.0.1
           port_value: 10000
+      # A filter chain defines how traffic accepted by this listener is processed.
       filter_chains:
         - filters:
+            # The HTTP connection manager turns raw network traffic into HTTP
+            # request/response handling and owns routing for HTTP traffic.
             - name: envoy.filters.network.http_connection_manager
+              # `typed_config` holds the configuration body for this extension.
+              # `@type` tells Envoy which protobuf schema this block must match.
               typed_config:
                 "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
                 stat_prefix: ingress_http
+                # Log each request to stdout so you can see what Envoy handled.
                 access_log:
                   - name: envoy.access_loggers.stdout
                     typed_config:
                       "@type": type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog
+                # `route_config` describes how HTTP requests are matched and what
+                # action Envoy takes when a route matches.
                 route_config:
                   name: local_route
                   virtual_hosts:
                     - name: local_service
+                      # Match any Host header for this first example.
                       domains: ["*"]
                       routes:
                         - match:
+                            # Match every request path.
                             prefix: "/"
+                          # `direct_response` means Envoy sends the response itself
+                          # instead of forwarding the request to an upstream cluster.
                           direct_response:
                             status: 200
                             body:
                               inline_string: "Hello from Envoy\n"
+                # HTTP filters run in order. The router filter is still present
+                # even though this route does not forward upstream.
                 http_filters:
                   - name: envoy.filters.http.router
                     typed_config:
                       "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
-
-admin:
-  address:
-    socket_address:
-      address: 127.0.0.1
-      port_value: 9901

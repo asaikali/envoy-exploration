@@ -1,44 +1,69 @@
 # envoy-exploration
 
-Minimal local Envoy setup for learning the basics.
+Envoy learning repo organized as small runnable scenarios.
 
-## What you need
+Right now this repo focuses on a single starting point:
+
+- [scenario 01: direct response](./scenarios/01-direct-response/README.md)
+
+The goal of scenario 01 is to build a basic mental model for how Envoy handles a request before introducing upstream services, forwarding, deployment concerns, or more advanced filters.
+
+## Why this structure
+
+Each scenario should live in its own directory and be self-contained:
+
+- its own `envoy.yaml`
+- its own `README.md`
+- its own small helper scripts if needed
+
+That keeps each example focused and makes it easier to learn one concept at a time.
+
+## Repo layout
+
+```text
+scenarios/
+  01-direct-response/
+    envoy.yaml
+    README.md
+    run.sh
+```
+
+## Prerequisites
 
 - `envoy` installed and on your `PATH`
-- A bootstrap config file: `envoy.yaml`
-- Optional convenience script: `run-envoy.sh`
+- `curl` for testing the local listener
 
-## Run it
+## Learning path
 
-Validate the config:
+### 01 Direct response
+
+Files:
+
+- `scenarios/01-direct-response/envoy.yaml`
+- `scenarios/01-direct-response/README.md`
+- `scenarios/01-direct-response/run.sh`
+
+Learn:
+
+- listener
+- HTTP connection manager
+- route matching
+- direct responses
+
+Run it:
 
 ```bash
+cd ./scenarios/01-direct-response
 envoy --mode validate -c ./envoy.yaml
-```
-
-Start Envoy from this repo:
-
-```bash
-./run-envoy.sh
-```
-
-Then hit the listener:
-
-```bash
+./run.sh
 curl http://127.0.0.1:10000/
 ```
 
-Check the admin interface:
+## Next
 
-```bash
-curl http://127.0.0.1:9901/server_info
-curl http://127.0.0.1:9901/config_dump
-```
+Once scenario 01 is solid, the next scenario can introduce a real upstream and forwarding behavior, or deployment concerns such as how to run Envoy in a target platform environment.
 
-## What this config does
+## Official docs
 
-- Opens an HTTP listener on `127.0.0.1:10000`
-- Returns a fixed response without needing any upstream service
-- Opens the Envoy admin interface on `127.0.0.1:9901`
-
-This is the smallest useful starting point. Once you want Envoy to proxy to a real backend, the next thing to add is a `clusters` section and a `route` that points to that cluster.
+- [Bootstrap configuration](https://www.envoyproxy.io/docs/envoy/latest/configuration/overview/bootstrap.html)
+- [HTTP routing](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_conn_man/route_matching)
