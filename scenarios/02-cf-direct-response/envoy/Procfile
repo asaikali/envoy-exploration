@@ -1,0 +1,13 @@
+# --disable-hot-restart: CF runs its own Envoy sidecar (PROXY) in each
+#   container for route integrity. That sidecar uses the default hot restart
+#   domain socket at base_id=0. Without this flag, the app's Envoy tries to
+#   bind the same socket and crashes with "unable to bind domain socket".
+#   This flag skips the shared memory and domain socket setup entirely,
+#   avoiding the collision. It is also correct for the deployment model:
+#   CF manages restarts by destroying and recreating containers, so there
+#   is never a second Envoy process to hand off connections to.
+#
+# --log-level warning: Envoy logs its full extension inventory at info level
+#   on startup. CF enforces a log rate limit (16KB/sec by default) and the
+#   inventory output can exceed that, hiding real startup errors.
+web: ./envoy -c ./envoy.yaml --disable-hot-restart --log-level warning

@@ -1,0 +1,12 @@
+---
+applications:
+  - name: envoy-direct-response-cf
+    path: ./envoy
+    memory: 128M
+    disk_quota: 256M
+    instances: 1
+    health-check-type: http
+    health-check-http-endpoint: /
+    health-check-invocation-timeout: 2
+    buildpacks:
+      - binary_buildpack

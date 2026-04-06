@@ -32,3 +32,5 @@ go.work.sum
 # .vscode/
 
 .DS_Store
+scenarios/02-cf-direct-response/envoy/envoy
+scenarios/02-cf-direct-response/envoy.generated.yaml
