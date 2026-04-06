@@ -1,0 +1,11 @@
+---
+applications:
+  - name: proxy-test-client
+    path: .
+    memory: 128M
+    disk_quota: 256M
+    instances: 1
+    buildpacks:
+      - python_buildpack
+    env:
+      HTTP_PROXY: http://envoy-forward-proxy-cf.apps.internal:8080

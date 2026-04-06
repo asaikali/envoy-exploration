@@ -1,0 +1,10 @@
+---
+applications:
+  - name: envoy-forward-proxy-cf
+    path: ./envoy
+    memory: 128M
+    disk_quota: 256M
+    instances: 1
+    health-check-type: port
+    buildpacks:
+      - binary_buildpack

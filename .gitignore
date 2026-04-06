@@ -34,3 +34,5 @@ go.work.sum
 .DS_Store
 scenarios/02-cf-direct-response/envoy/envoy
 scenarios/02-cf-direct-response/envoy.generated.yaml
+scenarios/03-cf-forward-proxy/envoy/envoy
+scenarios/03-cf-forward-proxy/test-app/.venv
